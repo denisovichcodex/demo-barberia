@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Filo Barber Studio — Huánuco (demo)</title>
+<meta name="description" content="Página de demostración de una barbería en Huánuco, hecha por Denis Tumbay.">
+<meta property="og:title" content="Filo Barber Studio — Huánuco">
+<meta property="og:description" content="Cortes, fades y barba. Reserva tu turno por WhatsApp y no esperes.">
+<meta property="og:image" content="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1200&q=75">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#D4A24C;--gold2:#E8BD6A;--bg:#0E0E0F;--card:#17171A;--line:#2A2A2F;--mut:#A1A1AA;--txt:#F4F4F5}
+*{box-sizing:border-box}
+html,body{overflow-x:hidden}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--txt)}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2,h3,.bb{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.02em}
+.demo-bar{background:var(--gold);color:var(--bg);font-size:14px;text-align:center;padding:8px 16px;position:relative;z-index:60}
+.demo-bar a{font-weight:700}
+header{position:fixed;left:0;right:0;top:36px;z-index:50;transition:top .3s,background .3s,box-shadow .3s}
+header.scrolled{top:0;background:rgba(14,14,15,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.06em}
+.logo svg{width:34px;height:34px}
+.logo small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.3em;color:var(--gold);margin-top:-6px}
+.links{display:flex;gap:28px;font-weight:500;font-size:15px}
+.links a{text-decoration:none;color:#D4D4D8;transition:color .2s}.links a:hover{color:var(--gold)}
+.btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 26px;border-radius:4px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font-family:inherit;font-size:15px;letter-spacing:.06em;text-transform:uppercase;transition:transform .25s,background .25s,color .25s,border-color .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-g{background:var(--gold);color:var(--bg);box-shadow:0 12px 30px -10px rgba(212,162,76,.6)}
+.btn-g:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.45) 50%,transparent 70%);transform:translateX(-120%);transition:transform .8s}
+.btn-g:hover:before{transform:translateX(120%)}
+.btn-o{border:1.5px solid rgba(255,255,255,.55);color:#fff}.btn-o:hover{border-color:var(--gold);color:var(--gold)}
+.btn svg{width:18px;height:18px}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;padding:150px 0 100px;overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.08);animation:zoom 14s ease-out forwards}
+@keyframes zoom{to{transform:scale(1)}}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(14,14,15,.96),rgba(14,14,15,.7) 50%,rgba(14,14,15,.35)),linear-gradient(0deg,var(--bg),transparent 35%)}
+.hero .wrap{position:relative;z-index:2;width:100%}
+.since{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:18px}
+.since:before{content:"";width:40px;height:1px;background:var(--gold)}
+h1{font-size:118px;line-height:.88;margin:0 0 22px}
+h1 span{color:var(--gold)}
+.lead{font-size:19px;line-height:1.6;color:#D4D4D8;margin:0 0 34px;max-width:520px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.badges{display:flex;flex-wrap:wrap;gap:30px;margin-top:52px}
+.badges div{display:flex;align-items:center;gap:12px}
+.badges b{font-family:'Bebas Neue',sans-serif;font-size:38px;color:#fff;font-weight:400;line-height:1}
+.badges span{color:var(--mut);font-size:13px;line-height:1.3}
+
+.pole{position:absolute;right:6%;top:30%;z-index:2;width:22px;height:220px;border-radius:12px;background:repeating-linear-gradient(45deg,#fff 0 12px,#C0392B 12px 24px,#fff 24px 36px,#1F4E9A 36px 48px);background-size:100% 68px;animation:pole 2.5s linear infinite;box-shadow:0 0 0 5px #222,0 0 0 7px var(--gold);opacity:.9}
+@keyframes pole{to{background-position:0 68px}}
+
+section{padding:96px 0}
+.alt{background:#121214}
+.kicker{display:inline-flex;align-items:center;gap:12px;color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.3em;text-transform:uppercase;margin-bottom:12px}
+.kicker:before{content:"";width:30px;height:1px;background:var(--gold)}
+.h2{font-size:64px;margin:0 0 10px;line-height:.95}
+.sub{color:var(--mut);font-size:17px;margin:0 0 46px;max-width:580px;line-height:1.6}
+
+/* carta de servicios */
+.menu{display:grid;grid-template-columns:1fr 1fr;gap:18px 60px}
+.it{display:flex;gap:16px;align-items:flex-start;padding:18px 0;border-bottom:1px dashed var(--line)}
+.it .ic{flex:none;width:52px;height:52px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:22px}
+.it .t{flex:1}
+.it .row{display:flex;align-items:baseline;gap:10px}
+.it h3{margin:0;font-size:28px}
+.it .dots{flex:1;border-bottom:2px dotted #3F3F46;transform:translateY(-6px)}
+.it .pr{font-family:'Bebas Neue',sans-serif;font-size:30px;color:var(--gold)}
+.it p{margin:4px 0 0;color:var(--mut);font-size:15px}
+.it .min{color:#71717A;font-size:13px}
+.combo{margin-top:40px;display:grid;grid-template-columns:1.2fr .8fr;border:1px solid var(--gold);border-radius:6px;overflow:hidden}
+.combo .in{padding:36px}
+.combo h3{margin:0 0 8px;font-size:44px}
+.combo p{margin:0 0 20px;color:#D4D4D8;line-height:1.6}
+.combo .pr{font-family:'Bebas Neue',sans-serif;font-size:56px;color:var(--gold);line-height:1}
+.combo .pr s{font-size:30px;color:#71717A;margin-left:10px}
+.combo img{width:100%;height:100%;object-fit:cover;min-height:260px}
+
+/* galería */
+.gal{display:grid;gap:14px;grid-template-columns:repeat(4,1fr);grid-auto-rows:240px}
+.gal figure{margin:0;position:relative;overflow:hidden;border-radius:6px;background:var(--card)}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s,filter .6s;filter:grayscale(.35)}
+.gal figure:hover img{transform:scale(1.07);filter:none}
+.gal figcaption{position:absolute;left:14px;bottom:12px;font-family:'Bebas Neue',sans-serif;font-size:24px;letter-spacing:.04em;text-shadow:0 2px 12px rgba(0,0,0,.8)}
+.gal .tall{grid-row:span 2}.gal .wide{grid-column:span 2}
+
+/* barberos */
+.team{display:grid;gap:22px;grid-template-columns:repeat(3,1fr)}
+.b{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:30px;text-align:center;transition:transform .25s,border-color .25s}
+.b:hover{transform:translateY(-6px);border-color:var(--gold)}
+.av{width:104px;height:104px;border-radius:50%;margin:0 auto 16px;display:flex;align-items:center;justify-content:center;font-family:'Bebas Neue',sans-serif;font-size:40px;color:var(--bg);background:linear-gradient(135deg,var(--gold2),var(--gold));box-shadow:0 0 0 6px var(--bg),0 0 0 7px var(--gold)}
+.b h3{margin:0 0 2px;font-size:30px}.b p{margin:0;color:var(--mut);font-size:15px}
+.b .tags{display:flex;gap:6px;justify-content:center;margin-top:12px;flex-wrap:wrap}
+.b .tags span{font-size:12px;border:1px solid var(--line);padding:5px 10px;border-radius:999px;color:#D4D4D8}
+
+/* opiniones */
+.reviews{display:grid;gap:20px;grid-template-columns:repeat(3,1fr)}
+.r{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:28px;display:flex;flex-direction:column;gap:14px}
+.stars{color:var(--gold);letter-spacing:3px}
+.r p{margin:0;line-height:1.6;color:#E4E4E7}
+.r .who{display:flex;gap:12px;align-items:center;margin-top:auto}
+.r .who div{width:42px;height:42px;border-radius:50%;background:#27272A;display:flex;align-items:center;justify-content:center;font-weight:700;color:var(--gold)}
+.r small{display:block;color:var(--mut)}
+.note-ex{font-size:13px;color:#71717A;text-align:center;margin-top:18px}
+
+/* reserva */
+.book{display:grid;grid-template-columns:.85fr 1.15fr;gap:44px;align-items:start}
+form{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:32px;display:grid;gap:18px}
+form h3{margin:0;font-size:34px}
+.lbl{font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#D4D4D8;margin-bottom:8px;display:block}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{display:none}
+.chips label{padding:10px 14px;border:1px solid #3F3F46;border-radius:4px;cursor:pointer;font-size:14px;font-weight:600;color:#E4E4E7;transition:all .2s;user-select:none}
+.chips label:hover{border-color:var(--gold)}
+.chips input:checked+label{background:var(--gold);border-color:var(--gold);color:var(--bg)}
+.chips input:disabled+label{opacity:.3;text-decoration:line-through;cursor:not-allowed}
+.row2{display:grid;gap:14px;grid-template-columns:1fr 1fr}
+input[type=text],input[type=date]{font:inherit;font-size:16px;padding:13px 14px;border:1px solid #3F3F46;border-radius:4px;background:var(--bg);color:var(--txt);width:100%}
+input:focus{outline:none;border-color:var(--gold)}
+.sum{background:#0E0E0F;border:1px dashed #3F3F46;border-radius:4px;padding:14px 16px;font-size:15px;color:#D4D4D8;display:flex;justify-content:space-between;gap:10px}
+.sum b{color:var(--gold);font-family:'Bebas Neue',sans-serif;font-size:26px;font-weight:400}
+.note{font-size:13px;color:#71717A;margin:0;text-align:center}
+.info{display:grid;gap:14px}
+.info div{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px 18px;line-height:1.5;color:#D4D4D8}
+.info .ic{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;font-size:18px}
+.info b{display:block;color:#fff}
+.map{width:100%;height:280px;border:0;border-radius:6px;margin-top:14px;filter:grayscale(1) invert(.92) contrast(.9)}
+
+footer{border-top:1px solid var(--line);padding:50px 0 28px;color:var(--mut);font-size:15px}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h4{color:#fff;margin:0 0 12px;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:24px;letter-spacing:.04em}
+footer a{text-decoration:none}footer a:hover{color:var(--gold)}
+.credit{border-top:1px solid var(--line);margin-top:34px;padding-top:20px;font-size:14px;text-align:center}
+.credit a{color:var(--gold);font-weight:700}
+
+.wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:#25D366;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 28px rgba(0,0,0,.45);animation:ring 3s infinite}
+.wa-float svg{width:32px;height:32px;fill:#fff}
+@keyframes ring{0%,100%{box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 0 rgba(37,211,102,.5)}50%{box-shadow:0 10px 28px rgba(0,0,0,.45),0 0 0 14px rgba(37,211,102,0)}}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+.d1{transition-delay:.1s}.d2{transition-delay:.2s}.d3{transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}.hero>img,.pole,.wa-float{animation:none}}
+
+@media(max-width:900px){
+.links,.pole{display:none}
+h1{font-size:76px}.h2{font-size:46px}
+.menu,.team,.reviews,.book,.combo{grid-template-columns:1fr}
+.gal{grid-template-columns:1fr 1fr;grid-auto-rows:180px}.gal .wide{grid-column:span 2}
+footer .cols{grid-template-columns:1fr 1fr}
+section{padding:68px 0}
+}
+@media(max-width:520px){.row2{grid-template-columns:1fr}.nav .btn{padding:11px 14px;font-size:13px}header{top:58px}h1{font-size:62px}}
+</style>
+</head>
+<body>
+
+<div class="demo-bar">Esta es una <b>página de demostración</b> con un negocio inventado. ¿Quieres una así para tu barbería? <a href="https://denis-tumbay-web.vercel.app">Habla con Denis Tumbay</a></div>
+
+<header id="hd">
+<div class="wrap nav">
+<a class="logo" href="#"><svg viewBox="0 0 40 40" fill="none" stroke="#D4A24C" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="30" r="5"/><circle cx="29" cy="30" r="5"/><path d="M14 26 30 5M26 26 10 5"/></svg><span>Filo<small>BARBER STUDIO</small></span></a>
+<nav class="links"><a href="#servicios">Servicios</a><a href="#cortes">Cortes</a><a href="#barberos">Barberos</a><a href="#reserva">Reservar</a></nav>
+<a class="btn btn-g" href="#reserva">Reservar turno</a>
+</div>
+</header>
+
+<div class="hero">
+<img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1920&q=75" alt="Cliente en la silla de barbero">
+<div class="pole" aria-hidden="true"></div>
+<div class="wrap">
+<span class="since rv">Barbería en Huánuco</span>
+<h1 class="rv d1">Tu mejor corte<br><span>empieza aquí.</span></h1>
+<p class="lead rv d2">Fades, cortes clásicos y barba con toalla caliente. Reserva tu turno por WhatsApp y llega sin esperar.</p>
+<div class="cta rv d3">
+<a class="btn btn-g" href="#reserva">Reservar turno <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+<a class="btn btn-o" href="#servicios">Ver precios</a>
+</div>
+<div class="badges rv d3">
+<div><b>+5,000</b><span>cortes<br>realizados</span></div>
+<div><b>4.9★</b><span>valoración<br>de clientes</span></div>
+<div><b>0 min</b><span>de espera<br>con reserva</span></div>
+</div>
+</div>
+</div>
+
+<section id="servicios">
+<div class="wrap">
+<span class="kicker rv">Servicios</span>
+<h2 class="h2 rv d1">Carta de precios</h2>
+<p class="sub rv d2">Precios claros. Todos los servicios incluyen lavado y peinado con producto.</p>
+<div class="menu">
+<div class="it rv"><div class="ic">✂️</div><div class="t"><div class="row"><h3>Corte clásico</h3><span class="dots"></span><span class="pr">S/ 15</span></div><p>Tijera y máquina, a tu estilo. <span class="min">· 30 min</span></p></div></div>
+<div class="it rv d1"><div class="ic">💈</div><div class="t"><div class="row"><h3>Fade / degradado</h3><span class="dots"></span><span class="pr">S/ 20</span></div><p>Low, mid o high fade con acabado a navaja. <span class="min">· 40 min</span></p></div></div>
+<div class="it rv"><div class="ic">🧔</div><div class="t"><div class="row"><h3>Perfilado de barba</h3><span class="dots"></span><span class="pr">S/ 12</span></div><p>Toalla caliente, navaja y aceite. <span class="min">· 20 min</span></p></div></div>
+<div class="it rv d1"><div class="ic">👦</div><div class="t"><div class="row"><h3>Corte niños</h3><span class="dots"></span><span class="pr">S/ 12</span></div><p>Hasta 12 años, con paciencia. <span class="min">· 25 min</span></p></div></div>
+<div class="it rv"><div class="ic">🎨</div><div class="t"><div class="row"><h3>Diseños y líneas</h3><span class="dots"></span><span class="pr">S/ 5</span></div><p>Rayas, figuras o cejas. <span class="min">· 10 min</span></p></div></div>
+<div class="it rv d1"><div class="ic">💆</div><div class="t"><div class="row"><h3>Limpieza facial</h3><span class="dots"></span><span class="pr">S/ 25</span></div><p>Exfoliación y mascarilla negra. <span class="min">· 30 min</span></p></div></div>
+</div>
+<div class="combo rv">
+<div class="in"><span class="kicker">Combo más pedido</span><h3>Corte + barba</h3><p>Fade o corte clásico con perfilado de barba completo, toalla caliente y bebida de cortesía.</p><div class="pr">S/ 28<s>S/ 32</s></div></div>
+<img loading="lazy" src="https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=900&q=70" alt="Barbero usando navaja">
+</div>
+</div>
+</section>
+
+<section id="cortes" class="alt">
+<div class="wrap">
+<span class="kicker rv">Galería</span>
+<h2 class="h2 rv d1">Nuestro trabajo</h2>
+<p class="sub rv d2">Aquí irían fotos reales de los cortes de tu barbería. Pasa el mouse sobre cada una.</p>
+<div class="gal rv d2">
+<figure class="tall"><img loading="lazy" src="https://images.unsplash.com/photo-1647140655214-e4a2d914971f?w=700&q=70" alt="Corte con tijera"><figcaption>Corte clásico</figcaption></figure>
+<figure class="wide"><img loading="lazy" src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=900&q=70" alt="Silla de barbero"><figcaption>Nuestro local</figcaption></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=70" alt="Herramientas"><figcaption>Herramientas pro</figcaption></figure>
+<figure><img loading="lazy" src="https://images.unsplash.com/photo-1657105052497-f996284ffff8?w=600&q=70" alt="Corte con tijera de entresacar"><figcaption>Texturizado</figcaption></figure>
+<figure class="wide"><img loading="lazy" src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=900&q=70" alt="Barbero secando el cabello"><figcaption>Acabado y peinado</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section id="barberos">
+<div class="wrap">
+<span class="kicker rv">Equipo</span>
+<h2 class="h2 rv d1">Nuestros barberos</h2>
+<p class="sub rv d2">Elige con quién quieres atenderte al reservar.</p>
+<div class="team">
+<div class="b rv"><div class="av">LR</div><h3>Luis "El Filo" R.</h3><p>Fundador · 8 años</p><div class="tags"><span>Fades</span><span>Navaja</span></div></div>
+<div class="b rv d1"><div class="av">JC</div><h3>Jhon C.</h3><p>Barbero · 5 años</p><div class="tags"><span>Diseños</span><span>Clásicos</span></div></div>
+<div class="b rv d2"><div class="av">MA</div><h3>Miguel A.</h3><p>Barbero · 3 años</p><div class="tags"><span>Barba</span><span>Niños</span></div></div>
+</div>
+</div>
+</section>
+
+<section class="alt">
+<div class="wrap">
+<span class="kicker rv">Opiniones</span>
+<h2 class="h2 rv d1">Lo que dicen los clientes</h2>
+<p class="sub rv d2">Aquí irían las reseñas reales de Google de tu barbería.</p>
+<div class="reviews">
+<div class="r rv"><span class="stars">★★★★★</span><p>“Reservé por WhatsApp, llegué y me atendieron al toque. El mejor fade que me han hecho en Huánuco.”</p><div class="who"><div>K</div><span><b>Kevin</b><small>Cliente frecuente</small></span></div></div>
+<div class="r rv d1"><span class="stars">★★★★★</span><p>“El combo corte + barba con toalla caliente vale cada sol. El local es bacán y limpio.”</p><div class="who"><div>R</div><span><b>Renato</b><small>Cliente hace 1 año</small></span></div></div>
+<div class="r rv d2"><span class="stars">★★★★★</span><p>“Llevo a mi hijo y tienen mucha paciencia con él. Siempre sale feliz con su corte.”</p><div class="who"><div>P</div><span><b>Patricia</b><small>Mamá de Thiago</small></span></div></div>
+</div>
+<p class="note-ex">Opiniones de ejemplo para esta demostración.</p>
+</div>
+</section>
+
+<section id="reserva">
+<div class="wrap book">
+<div>
+<span class="kicker rv">Reserva</span>
+<h2 class="h2 rv d1">Separa tu turno</h2>
+<p class="sub rv d2" style="margin-bottom:28px">Elige servicio, barbero y hora. Se abrirá WhatsApp con tu reserva lista para enviar.</p>
+<div class="info rv d3">
+<div><span class="ic">📍</span><span><b>Dirección</b>Jr. Ejemplo 321, Huánuco (dirección de muestra)</span></div>
+<div><span class="ic">🕙</span><span><b>Horario</b>Lun–Sáb: 10:00 a. m. – 9:00 p. m. · Dom: 10:00 a. m. – 2:00 p. m.</span></div>
+<div><span class="ic">📞</span><span><b>WhatsApp</b>999 999 999 (número de muestra)</span></div>
+</div>
+<iframe class="map rv" loading="lazy" title="Mapa de Huánuco" src="https://www.google.com/maps?q=Plaza%20de%20Armas%2C%20Hu%C3%A1nuco%2C%20Per%C3%BA&output=embed"></iframe>
+</div>
+<form id="f" class="rv d2">
+<h3>Tu reserva</h3>
+<div><span class="lbl">1. Servicio</span>
+<div class="chips" id="srv">
+<input type="radio" name="s" id="s1" value="Corte clásico|15" checked><label for="s1">Corte clásico · S/ 15</label>
+<input type="radio" name="s" id="s2" value="Fade|20"><label for="s2">Fade · S/ 20</label>
+<input type="radio" name="s" id="s3" value="Corte + barba|28"><label for="s3">Corte + barba · S/ 28</label>
+<input type="radio" name="s" id="s4" value="Perfilado de barba|12"><label for="s4">Barba · S/ 12</label>
+<input type="radio" name="s" id="s5" value="Corte niños|12"><label for="s5">Niños · S/ 12</label>
+</div></div>
+<div><span class="lbl">2. Barbero</span>
+<div class="chips">
+<input type="radio" name="b" id="b0" value="El que esté libre" checked><label for="b0">El que esté libre</label>
+<input type="radio" name="b" id="b1" value="Luis"><label for="b1">Luis</label>
+<input type="radio" name="b" id="b2" value="Jhon"><label for="b2">Jhon</label>
+<input type="radio" name="b" id="b3" value="Miguel"><label for="b3">Miguel</label>
+</div></div>
+<div class="row2">
+<div><span class="lbl">3. Día</span><input type="date" name="d" id="dia" required></div>
+<div><span class="lbl">Tu nombre</span><input type="text" name="n" required placeholder="Ej.: Diego"></div>
+</div>
+<div><span class="lbl">4. Hora</span>
+<div class="chips" id="horas"></div></div>
+<div class="sum"><span id="resumen">Corte clásico con el que esté libre</span><b id="total">S/ 15</b></div>
+<button class="btn btn-g" type="submit">Reservar por WhatsApp</button>
+<p class="note">Demo: el mensaje llega a Denis Tumbay, el creador de esta página. Las horas tachadas son de ejemplo.</p>
+</form>
+</div>
+</section>
+
+<footer>
+<div class="wrap">
+<div class="cols">
+<div><h4>Filo Barber Studio</h4>Barbería en Huánuco.<br>Tu mejor corte empieza aquí.</div>
+<div><h4>Explora</h4><a href="#servicios">Precios</a><br><a href="#cortes">Galería</a><br><a href="#barberos">Barberos</a></div>
+<div><h4>Horario</h4>Lun–Sáb: 10 a. m. – 9 p. m.<br>Dom: 10 a. m. – 2 p. m.</div>
+<div><h4>Contacto</h4>Jr. Ejemplo 321, Huánuco<br>WhatsApp 999 999 999</div>
+</div>
+<div class="credit">Página de demostración con un negocio inventado. Fotos: Unsplash. Diseñada por <a href="https://denis-tumbay-web.vercel.app">Denis Tumbay</a> · Páginas web para negocios de Huánuco</div>
+</div>
+</footer>
+
+<a class="wa-float" aria-label="Escribir por WhatsApp" href="https://wa.me/51900202072?text=Hola%2C%20vi%20la%20demo%20de%20Filo%20Barber%20Studio%20y%20quiero%20una%20p%C3%A1gina%20as%C3%AD">
+<svg viewBox="0 0 32 32"><path d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.2.6 4.4 1.7 6.3L3 29l7.3-1.9c1.8 1 3.8 1.5 5.8 1.5 7 0 12.7-5.6 12.7-12.6S23 3 16 3zm0 23.1c-1.9 0-3.7-.5-5.3-1.4l-.4-.2-4.3 1.1 1.2-4.2-.3-.4c-1-1.7-1.5-3.6-1.5-5.5C5.4 9.8 10.2 5.1 16 5.1s10.6 4.7 10.6 10.5S21.8 26.1 16 26.1zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7.1c-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1s0-.5.1-.6l.5-.6c.2-.2.2-.4.3-.6s0-.4 0-.6-.7-1.7-1-2.3c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.1 1.3 3.3c.2.2 2.3 3.5 5.6 4.9.8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.7-.4z"/></svg>
+</a>
+
+<script>
+var hd=document.getElementById('hd');
+addEventListener('scroll',function(){hd.classList.toggle('scrolled',scrollY>30)},{passive:true});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+document.querySelectorAll('.rv').forEach(function(el){io.observe(el)});
+
+// horas disponibles (las ocupadas son de ejemplo)
+var horas=['10:00','10:40','11:20','12:00','3:00','3:40','4:20','5:00','5:40','6:20','7:00','7:40','8:20'];
+function pintarHoras(){
+var cont=document.getElementById('horas'),dia=document.getElementById('dia').value||'x',seed=0;
+for(var i=0;i<dia.length;i++)seed+=dia.charCodeAt(i);
+cont.innerHTML='';
+horas.forEach(function(h,i){var ocup=((seed+i*7)%5===0);var id='h'+i;
+cont.insertAdjacentHTML('beforeend','<input type="radio" name="h" id="'+id+'" value="'+h+'"'+(ocup?' disabled':'')+'><label for="'+id+'">'+h+(i<4?' a. m.':' p. m.').replace('12:00 a. m.','12:00 p. m.')+'</label>')});
+var first=cont.querySelector('input:not(:disabled)');if(first)first.checked=true;resumen()}
+var dia=document.getElementById('dia'),hoy=new Date();dia.min=hoy.toISOString().slice(0,10);dia.value=dia.min;
+dia.addEventListener('change',pintarHoras);
+function resumen(){var f=document.getElementById('f'),s=f.s.value.split('|'),b=f.b.value,h=f.querySelector('input[name=h]:checked');
+document.getElementById('resumen').textContent=s[0]+' con '+(b==='El que esté libre'?'el que esté libre':b)+(h?' · '+h.nextElementSibling.textContent:'');
+document.getElementById('total').textContent='S/ '+s[1]}
+document.getElementById('f').addEventListener('change',resumen);
+pintarHoras();
+
+var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+function bonita(s){var p=s.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);return dias[d.getDay()]+' '+d.getDate()+' de '+meses[d.getMonth()]}
+document.getElementById('f').addEventListener('submit',function(e){
+e.preventDefault();
+var f=this,q=encodeURIComponent,s=f.s.value.split('|'),h=f.querySelector('input[name=h]:checked');
+if(!h){alert('Elige una hora disponible');return}
+var msg='Hola Filo Barber 💈, quiero reservar un turno.%0A'+
+'*Nombre:* '+q(f.n.value)+'%0A'+
+'*Servicio:* '+q(s[0])+' (S/ '+s[1]+')%0A'+
+'*Barbero:* '+q(f.b.value)+'%0A'+
+'*Día:* '+q(bonita(f.d.value))+' a las '+q(h.nextElementSibling.textContent)+
+'%0A%0A(Mensaje enviado desde la demo de Denis Tumbay)';
+window.open('https://wa.me/51900202072?text='+msg,'_blank');
+});
+</script>
+</body>
+</html>
