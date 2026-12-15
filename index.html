@@ -327,7 +327,7 @@ var cont=document.getElementById('horas'),dia=document.getElementById('dia').val
 for(var i=0;i<dia.length;i++)seed+=dia.charCodeAt(i);
 cont.innerHTML='';
 horas.forEach(function(h,i){var ocup=((seed+i*7)%5===0);var id='h'+i;
-cont.insertAdjacentHTML('beforeend','<input type="radio" name="h" id="'+id+'" value="'+h+'"'+(ocup?' disabled':'')+'><label for="'+id+'">'+h+(i<4?' a. m.':' p. m.').replace('12:00 a. m.','12:00 p. m.')+'</label>')});
+cont.insertAdjacentHTML('beforeend','<input type="radio" name="h" id="'+id+'" value="'+h+'"'+(ocup?' disabled':'')+'><label for="'+id+'">'+h+(i<3?' a. m.':' p. m.')+'</label>')});
 var first=cont.querySelector('input:not(:disabled)');if(first)first.checked=true;resumen()}
 var dia=document.getElementById('dia'),hoy=new Date();dia.min=hoy.toISOString().slice(0,10);dia.value=dia.min;
 dia.addEventListener('change',pintarHoras);
