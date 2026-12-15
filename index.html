@@ -26,7 +26,7 @@ h1,h2,h3,.bb{font-family:'Bebas Neue',Impact,sans-serif;font-weight:400;letter-s
 .demo-bar a{font-weight:700}
 header{position:fixed;left:0;right:0;top:36px;z-index:50;transition:top .3s,background .3s,box-shadow .3s}
 header.scrolled{top:0;background:rgba(14,14,15,.92);backdrop-filter:blur(10px);box-shadow:0 1px 0 var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 0}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:30px;letter-spacing:.06em}
 .logo svg{width:34px;height:34px}
 .logo small{display:block;font-family:Inter,sans-serif;font-size:10px;letter-spacing:.3em;color:var(--gold);margin-top:-6px}
@@ -160,6 +160,7 @@ footer .cols{grid-template-columns:1fr 1fr}
 section{padding:68px 0}
 }
 @media(max-width:520px){.row2{grid-template-columns:1fr}.nav .btn{padding:11px 14px;font-size:13px}header{top:58px}h1{font-size:62px}}
+.av{width:128px;height:128px;overflow:hidden}.av img{width:100%;height:100%;object-fit:cover}
 </style>
 </head>
 <body>
@@ -234,9 +235,9 @@ section{padding:68px 0}
 <h2 class="h2 rv d1">Nuestros barberos</h2>
 <p class="sub rv d2">Elige con quién quieres atenderte al reservar.</p>
 <div class="team">
-<div class="b rv"><div class="av">LR</div><h3>Luis "El Filo" R.</h3><p>Fundador · 8 años</p><div class="tags"><span>Fades</span><span>Navaja</span></div></div>
-<div class="b rv d1"><div class="av">JC</div><h3>Jhon C.</h3><p>Barbero · 5 años</p><div class="tags"><span>Diseños</span><span>Clásicos</span></div></div>
-<div class="b rv d2"><div class="av">MA</div><h3>Miguel A.</h3><p>Barbero · 3 años</p><div class="tags"><span>Barba</span><span>Niños</span></div></div>
+<div class="b rv"><div class="av"><img loading="lazy" src="https://images.unsplash.com/photo-1553521041-d168abd31de3?w=320&h=320&fit=crop&crop=faces&q=70" alt=""></div><h3>Luis "El Filo" R.</h3><p>Fundador · 8 años</p><div class="tags"><span>Fades</span><span>Navaja</span></div></div>
+<div class="b rv d1"><div class="av"><img loading="lazy" src="https://images.unsplash.com/photo-1598524374912-6b0b0bab43dd?w=320&h=320&fit=crop&crop=faces&q=70" alt=""></div><h3>Jhon C.</h3><p>Barbero · 5 años</p><div class="tags"><span>Diseños</span><span>Clásicos</span></div></div>
+<div class="b rv d2"><div class="av"><img loading="lazy" src="https://images.unsplash.com/photo-1585581905588-9e91f63bdd47?w=320&h=320&fit=crop&crop=faces&q=70" alt=""></div><h3>Miguel A.</h3><p>Barbero · 3 años</p><div class="tags"><span>Barba</span><span>Niños</span></div></div>
 </div>
 </div>
 </section>
