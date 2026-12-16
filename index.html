@@ -458,16 +458,16 @@ var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
 function bonita(s){var p=s.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);return dias[d.getDay()]+' '+d.getDate()+' de '+meses[d.getMonth()]}
 document.getElementById('f').addEventListener('submit',function(e){
 e.preventDefault();
-var f=this,q=encodeURIComponent,s=f.s.value.split('|'),h=f.querySelector('input[name=h]:checked');
+var f=this,s=f.s.value.split('|'),h=f.querySelector('input[name=h]:checked');
 if(!h){alert('Elige una hora disponible');return}
-var msg='Hola Filo Barber 💈, quiero reservar un turno.%0A'+
-'*Nombre:* '+q(f.n.value)+'%0A'+
-'*Servicio:* '+q(s[0])+' (S/ '+s[1]+')%0A'+
-'*Barbero:* '+q(f.b.value)+'%0A'+
-'*Día:* '+q(bonita(f.d.value))+' a las '+q(h.nextElementSibling.textContent)+
-(f.y.checked?'%0A'+q('*Adelanto:* quiero asegurar mi turno con S/ 5 por Yape'):'')+
-'%0A%0A(Mensaje enviado desde la demo de nuByte)';
-window.open('https://wa.me/51900202072?text='+msg,'_blank');
+var msg='Hola Filo Barber 💈, quiero reservar un turno.\n'+
+'*Nombre:* '+f.n.value+'\n'+
+'*Servicio:* '+s[0]+' (S/ '+s[1]+')\n'+
+'*Barbero:* '+f.b.value+'\n'+
+'*Día:* '+bonita(f.d.value)+' a las '+h.nextElementSibling.textContent+
+(f.y.checked?'\n*Adelanto:* quiero asegurar mi turno con S/ 5 por Yape':'')+
+'\n\n(Mensaje enviado desde la demo de nuByte)';
+window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank');
 });
 </script>
 <script>
