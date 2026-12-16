@@ -467,7 +467,7 @@ document.getElementById('f').addEventListener('submit',function(e){
 e.preventDefault();
 var f=this,s=f.s.value.split('|'),h=f.querySelector('input[name=h]:checked');
 if(!h){alert('Elige una hora disponible');return}
-var msg='Hola Filo Barber 💈, quiero reservar un turno.\n'+
+var msg='Hola Filo Barber, quiero reservar un turno.\n'+
 '*Nombre:* '+f.n.value+'\n'+
 '*Servicio:* '+s[0]+' (S/ '+s[1]+')\n'+
 '*Barbero:* '+f.b.value+'\n'+
