@@ -6,7 +6,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Filo Barber Studio — Huánuco (demo)</title>
-<meta name="description" content="Página de demostración de una barbería en Huánuco, hecha por nuByte, agencia digital.">
+<meta name="description" content="Filo Barber Studio en Huánuco: cortes, fades y barba con precios claros. Reserva tu turno por WhatsApp, sin colas. Página de demostración hecha por nuByte, agencia digital.">
+<link rel="canonical" href="https://filobarber-demo.vercel.app/">
 <meta property="og:title" content="Filo Barber Studio — Huánuco">
 <meta property="og:description" content="Cortes, fades y barba. Precios claros y reserva tu turno por WhatsApp, sin colas.">
 <meta property="og:image" content="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=1200&q=75">
@@ -175,6 +176,8 @@ form h3{margin:0;font-family:'Playfair Display',serif;font-size:28px}
 .chips input:checked+label{background:var(--g);border-color:var(--g);color:#fff}
 .chips input:disabled+label{opacity:.4;text-decoration:line-through;cursor:not-allowed}
 .chips input:focus-visible+label{outline:3px solid var(--au);outline-offset:2px}
+/* zonas táctiles de al menos 44 px */
+.btn,.logo{min-height:44px}.chips label{display:inline-flex;align-items:center;min-height:44px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 input[type=date],input[type=text]{width:100%;font:inherit;font-size:15px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 input[type=date]:focus,input[type=text]:focus{outline:none;border-color:var(--g)}
@@ -243,14 +246,14 @@ footer .cols{grid-template-columns:1fr}
 
 <header id="hd">
 <div class="wrap nav">
-<a class="logo" href="#"><b>Filo</b><small>Barber Studio</small></a>
+<a class="logo" href="/" aria-label="Filo Barber Studio, ir al inicio"><b>Filo</b><small>Barber Studio</small></a>
 <nav class="links"><a href="#precios">Precios</a><a href="#combos">Combos</a><a href="#barberos">Barberos</a><a href="#cortes">Cortes</a><a href="#reserva">Ubicación</a></nav>
 <a class="btn btn-g" href="#reserva">Reservar turno</a>
 </div>
 </header>
 
 <div class="hero">
-<img class="bg" src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=1800&q=75" alt="Barbero atendiendo a un cliente sonriente">
+<img class="bg" src="https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=1400&q=60" alt="Barbero atendiendo a un cliente sonriente">
 <div class="wrap">
 <span class="eyebrow rv">Barbería en Huánuco · desde 2019</span>
 <h1 class="S rv d1">Tu corte, <em>como lo pediste.</em></h1>
@@ -439,7 +442,9 @@ function pintarHoras(){
 var cont=document.getElementById('horas'),dia=document.getElementById('dia').value||'x',seed=0;
 for(var i=0;i<dia.length;i++)seed+=dia.charCodeAt(i);
 cont.innerHTML='';
-horas.forEach(function(h,i){var ocup=((seed+i*7)%5===0);var id='h'+i;
+// no se ofrecen horas que ya pasaron hoy, ni después de la 1:20 p. m. el domingo
+var p=dia.split('-'),fd=new Date(+p[0],+p[1]-1,+p[2]),ahora=new Date(),esHoy=fd.toDateString()===ahora.toDateString(),dom=fd.getDay()===0,yaMin=ahora.getHours()*60+ahora.getMinutes();
+horas.forEach(function(h,i){var hm=h.split(':'),min=(+hm[0]%12+(i<3?0:12))*60+(+hm[1]);var ocup=((seed+i*7)%5===0)||(esHoy&&min<=yaMin)||(dom&&min>13*60+20);var id='h'+i;
 cont.insertAdjacentHTML('beforeend','<input type="radio" name="h" id="'+id+'" value="'+h+'"'+(ocup?' disabled':'')+'><label for="'+id+'">'+h+(i<3?' a. m.':' p. m.')+'</label>')});
 var first=cont.querySelector('input:not(:disabled)');if(first)first.checked=true;resumen()}
 var dia=document.getElementById('dia'),hoy=new Date(),loc=new Date(hoy.getTime()-hoy.getTimezoneOffset()*60000);dia.min=loc.toISOString().slice(0,10);dia.value=dia.min;
@@ -449,6 +454,8 @@ document.getElementById('resumen').textContent=s[0]+' con '+(b==='El que esté l
 document.getElementById('total').textContent='S/ '+s[1]}
 document.getElementById('f').addEventListener('change',resumen);
 pintarHoras();
+// si hoy ya no quedan horas, el formulario empieza en mañana
+if(!document.querySelector('#horas input:not(:disabled)')){dia.value=new Date(loc.getTime()+864e5).toISOString().slice(0,10);pintarHoras()}
 
 // "Reservar con ..." elige al barbero en el formulario
 document.querySelectorAll('[data-b]').forEach(function(a){a.addEventListener('click',function(){
