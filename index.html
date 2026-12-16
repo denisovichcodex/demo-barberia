@@ -585,6 +585,10 @@ html{scroll-behavior:auto}
 </a>
 
 <script>
+/* hora de Perú (America/Lima, UTC-5 todo el año) sin importar la zona del aparato */
+function lima(){var d=new Date();return new Date(d.getTime()+(d.getTimezoneOffset()-300)*60000)}
+function ymd(d){return d.getFullYear()+"-"+("0"+(d.getMonth()+1)).slice(-2)+"-"+("0"+d.getDate()).slice(-2)}
+
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ===== CATÁLOGO DE CORTES (edítalo aquí) =====
@@ -623,7 +627,7 @@ addEventListener('scroll',function(){if(ticking)return;ticking=true;requestAnima
 navState();
 
 /* abierto ahora (según el horario) */
-(function(){var d=new Date(),m=d.getHours()*60+d.getMinutes(),fin=d.getDay()===0?14*60:21*60,ab=m>=600&&m<fin,o=document.getElementById('open');
+(function(){var d=lima(),m=d.getHours()*60+d.getMinutes(),fin=d.getDay()===0?14*60:21*60,ab=m>=600&&m<fin,o=document.getElementById('open');
 o.querySelector('i').classList.toggle('off',!ab);o.querySelector('span').textContent=ab?'Abierto ahora · cerramos a las '+(d.getDay()===0?'2 p. m.':'9 p. m.'):'Cerrado ahora · abrimos a las 10 a. m.'})();
 
 /* catálogo con filtro */
@@ -661,11 +665,11 @@ var cont=document.getElementById('horas'),dia=document.getElementById('dia').val
 for(var i=0;i<dia.length;i++)seed+=dia.charCodeAt(i);
 cont.innerHTML='';
 // no se ofrecen horas que ya pasaron hoy, ni después de la 1:20 p. m. el domingo
-var p=dia.split('-'),fd=new Date(+p[0],+p[1]-1,+p[2]),ahora=new Date(),esHoy=fd.toDateString()===ahora.toDateString(),dom=fd.getDay()===0,yaMin=ahora.getHours()*60+ahora.getMinutes();
+var p=dia.split('-'),fd=new Date(+p[0],+p[1]-1,+p[2]),ahora=lima(),esHoy=fd.toDateString()===ahora.toDateString(),dom=fd.getDay()===0,yaMin=ahora.getHours()*60+ahora.getMinutes();
 horas.forEach(function(h,i){var hm=h.split(':'),min=(+hm[0]%12+(i<3?0:12))*60+(+hm[1]);var ocup=((seed+i*7)%5===0)||(esHoy&&min<=yaMin)||(dom&&min>13*60+20);var id='h'+i;
 cont.insertAdjacentHTML('beforeend','<input type="radio" name="h" id="'+id+'" value="'+h+'"'+(ocup?' disabled':'')+'><label for="'+id+'">'+h+(i<3?' a. m.':' p. m.')+'</label>')});
 var first=cont.querySelector('input:not(:disabled)');if(first)first.checked=true;resumen()}
-var dia=document.getElementById('dia'),hoy=new Date(),loc=new Date(hoy.getTime()-hoy.getTimezoneOffset()*60000);dia.min=loc.toISOString().slice(0,10);dia.value=dia.min;
+var dia=document.getElementById('dia'),hoy=lima();dia.min=ymd(hoy);dia.value=dia.min;
 dia.addEventListener('change',pintarHoras);
 function resumen(){var s=f.s.value.split('|'),b=f.b.value,h=f.querySelector('input[name=h]:checked');
 document.getElementById('resumen').textContent=(elegido?elegido.n+' · ':'')+s[0]+' con '+(b==='El que esté libre'?'el que esté libre':b)+(h?' · '+h.nextElementSibling.textContent:'');
@@ -673,7 +677,7 @@ document.getElementById('total').textContent='S/ '+s[1]}
 f.addEventListener('change',resumen);
 pintarHoras();
 // si hoy ya no quedan horas, el formulario empieza en mañana
-if(!document.querySelector('#horas input:not(:disabled)')){dia.value=new Date(loc.getTime()+864e5).toISOString().slice(0,10);pintarHoras()}
+if(!document.querySelector('#horas input:not(:disabled)')){dia.value=ymd(new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+1));pintarHoras()}
 
 // "Reservar con ..." elige al barbero en el formulario
 document.querySelectorAll('[data-b]').forEach(function(a){a.addEventListener('click',function(){
