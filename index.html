@@ -222,7 +222,7 @@ section{padding:110px 0;scroll-margin-top:64px}
 .wal .kd{font-size:11px;text-transform:uppercase;color:#AEB9B2;text-align:right;line-height:1.5}
 .wal .who{margin:22px 0 18px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
 .wal .who b{display:block;font-size:19px;color:#fff}.wal .who span{font-size:12px;color:#AEB9B2;text-transform:uppercase;letter-spacing:.14em}
-.sl{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;list-style:none;margin:0;padding:0}
+.sl{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;list-style:none;margin:0;padding:0}
 .sl li{aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(243,238,229,.32);display:grid;place-items:center;color:rgba(243,238,229,.3);position:relative;transition:background .35s,border-color .35s,color .35s}
 .sl li .i{width:46%;height:46%;stroke-width:1.9}
 .sl li.on{background:var(--au);border:1.5px solid var(--au);color:var(--g3)}
@@ -513,15 +513,15 @@ html{scroll-behavior:auto}
 
 <section id="tarjeta" class="alt">
 <div class="wrap">
-<div class="head"><div><span class="kicker rv">Tu tarjeta Filo</span><h2 class="h2 rv d1">Cada corte suma. <em>El 10.º es gratis.</em></h2></div>
-<p class="sub rv d2">Junta un sello con cada corte y el décimo va por nuestra cuenta. Tu tarjeta es una página web que guardas en la pantalla de inicio de tu celular: sin apps y sin cartoncitos que se pierden.</p></div>
+<div class="head"><div><span class="kicker rv">Tu tarjeta Filo</span><h2 class="h2 rv d1">Cada corte suma. <em>El 6.º es gratis.</em></h2></div>
+<p class="sub rv d2">Junta un sello con cada corte y el sexto va por nuestra cuenta. Tu tarjeta es una página web que guardas en la pantalla de inicio de tu celular: sin apps y sin cartoncitos que se pierden.</p></div>
 <div class="tf">
 <div class="c1 rv">
 <div class="wal" id="wal">
 <div class="tp"><div class="lg">Filo<em>.</em><small>Barber Studio</small></div><div class="kd mono">Tarjeta de sellos<br>N.º 0247</div></div>
 <div class="who"><div><span>Cliente</span><b>Diego Rojas</b></div></div>
-<ol class="sl" id="sl" aria-hidden="true"><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li class="last"><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li></ol>
-<div class="bt"><div class="cnt mono" id="cnt" role="status" aria-live="polite" aria-label="6 de 10 sellos">6/10<small>sellos</small></div><div class="prz">Premio<b>Corte gratis</b></div></div>
+<ol class="sl" id="sl" aria-hidden="true"><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li><li class="last"><svg class="i" aria-hidden="true"><use href="#i-scissors"/></svg></li></ol>
+<div class="bt"><div class="cnt mono" id="cnt" role="status" aria-live="polite" aria-label="4 de 6 sellos">4/6<small>sellos</small></div><div class="prz">Premio<b>Corte gratis</b></div></div>
 <div class="burst" id="burst" aria-hidden="true"></div>
 </div>
 </div>
@@ -823,7 +823,7 @@ window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank');
 
 /* ===== TARJETA FILO: sellos de prueba (se guardan en este navegador) ===== */
 (function(){
-var MAX=10,KEY='filo-sellos',n=6,sl=document.querySelectorAll('#sl li'),wal=document.getElementById('wal'),cnt=document.getElementById('cnt'),
+var MAX=6,KEY='filo-sellos-6',n=4,sl=document.querySelectorAll('#sl li'),wal=document.getElementById('wal'),cnt=document.getElementById('cnt'),
 cut=document.getElementById('cut'),inv=document.getElementById('inv'),won=document.getElementById('won'),msg=document.getElementById('msg'),toast=document.getElementById('toast'),tt=document.getElementById('toastT'),burst=document.getElementById('burst');
 try{var g=parseInt(localStorage.getItem(KEY),10);if(g>=0&&g<=MAX)n=g}catch(e){}
 function save(){try{localStorage.setItem(KEY,String(n))}catch(e){}}
@@ -843,7 +843,7 @@ inv.addEventListener('click',function(){
 var t='Te invito a Filo Barber. Con este enlace los dos ganamos un sello: '+location.origin+'/#tarjeta';
 window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener');
 sumar('+1 sello por invitar a un amigo. Tu amigo también gana uno.')});
-document.getElementById('rst').addEventListener('click',function(){n=0;save();wal.classList.remove('full');pintar(0);msg.textContent='Tarjeta reiniciada: 0 de 10 sellos.';cut.focus({preventScroll:true})});
+document.getElementById('rst').addEventListener('click',function(){n=0;save();wal.classList.remove('full');pintar(0);msg.textContent='Tarjeta reiniciada: 0 de '+MAX+' sellos.';cut.focus({preventScroll:true})});
 pintar(0);
 })();
 
