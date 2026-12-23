@@ -27,6 +27,9 @@
 <link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1635273051937-a0ddef9573b6?rect=0,1350,4000,3700&w=800&h=740&fit=crop&q=58&auto=format" media="(max-width:560px)">
 <link rel="preload" as="image" fetchpriority="high" href="https://images.unsplash.com/photo-1593702275687-f8b402bf1fb5?w=1600&h=1000&fit=crop&q=50&auto=format" media="(min-width:561px)">
 <link rel="preload" href="/fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"HairSalon","@id":"https://filobarber-demo.vercel.app/#negocio","name":"Filo Barber Studio (demo)","description":"Página de demostración de una barbería inventada, hecha por nuByte. Cortes, fades, diseños y barba en Huánuco.","priceRange":"S/ 5 - S/ 50","openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],"opens":"10:00","closes":"21:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Sunday","opens":"10:00","closes":"14:00"}],"hasOfferCatalog":{"@type":"OfferCatalog","name":"Servicios y precios","itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Corte clásico"},"price":15,"priceCurrency":"PEN"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Fade / degradado"},"price":20,"priceCurrency":"PEN"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Corte con diseño"},"price":25,"priceCurrency":"PEN"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Corte niños"},"price":12,"priceCurrency":"PEN"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Perfilado de barba"},"price":12,"priceCurrency":"PEN"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Corte + barba"},"price":28,"priceCurrency":"PEN"},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Papá + hijo"},"price":24,"priceCurrency":"PEN"}]},"url":"https://filobarber-demo.vercel.app/","image":"https://filobarber-demo.vercel.app/og.jpg","currenciesAccepted":"PEN","address":{"@type":"PostalAddress","addressLocality":"Huánuco","addressRegion":"Huánuco","addressCountry":"PE"},"areaServed":{"@type":"City","name":"Huánuco"}},{"@type":"FAQPage","@id":"https://filobarber-demo.vercel.app/#preguntas","inLanguage":"es-PE","mainEntity":[{"@type":"Question","name":"¿Cuánto cuesta un corte?","acceptedAnswer":{"@type":"Answer","text":"El corte clásico cuesta S/ 15, el fade S/ 20, el corte con diseño S/ 25 y el de niños S/ 12. Todos incluyen lavado y peinado."}},{"@type":"Question","name":"¿Tengo que reservar?","acceptedAnswer":{"@type":"Answer","text":"Es mejor, porque trabajamos con turnos. Elige servicio, barbero, día y hora, y envía el mensaje por WhatsApp. El barbero te confirma."}},{"@type":"Question","name":"¿Cuánto demora un corte?","acceptedAnswer":{"@type":"Answer","text":"El corte clásico toma unos 30 minutos, el fade 40 y el corte con diseño 50. El perfilado de barba, unos 20."}},{"@type":"Question","name":"No sé cómo pedir mi corte, ¿qué hago?","acceptedAnswer":{"@type":"Answer","text":"Mira el catálogo de cortes y toca el que te gusta. Tu reserva sale con ese estilo escrito, para que el barbero sepa qué quieres."}},{"@type":"Question","name":"¿Qué pasa si llego tarde?","acceptedAnswer":{"@type":"Answer","text":"Te esperamos 10 minutos; después pasamos al siguiente. Si no puedes venir, avísanos 1 hora antes."}},{"@type":"Question","name":"¿Tengo que pagar un adelanto?","acceptedAnswer":{"@type":"Answer","text":"No. Si quieres asegurar tu turno puedes adelantar S/ 5 por Yape, y se descuentan del total."}},{"@type":"Question","name":"¿A qué hora atienden?","acceptedAnswer":{"@type":"Answer","text":"De lunes a sábado de 10:00 a. m. a 9:00 p. m. y los domingos de 10:00 a. m. a 2:00 p. m."}},{"@type":"Question","name":"¿Filo Barber es una barbería real?","acceptedAnswer":{"@type":"Answer","text":"No. Es una demostración de nuByte, agencia digital de Huánuco. Los precios, los barberos y las opiniones son de ejemplo, y las reservas llegan a nuByte."}}]}]}
+</script>
 <style>
 /* fuentes propias (WOFF2) */
 @font-face{font-family:'DM Serif Display';font-style:normal;font-weight:400;font-display:swap;src:url(/fonts/dm-serif-display.woff2) format('woff2')}
@@ -468,6 +471,14 @@ footer{line-height:1.6}
 .ocup{margin:10px 0 0;font-size:14px;color:var(--mut)}
 .pick-hint a{display:inline-block;padding:12px 0;margin:-12px 0}
 .demo-bar,.note,.cat-note{max-width:none}.note,.cat-note{max-width:54ch}
+/* preguntas frecuentes y casilla de aceptación */
+.faq{max-width:820px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:56px;padding:12px 0;font-weight:700;font-size:18px;line-height:1.35;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";font-size:26px;font-weight:400;line-height:1;transition:transform .25s var(--ease)}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq p{margin:0 0 18px;color:var(--mut);max-width:62ch;line-height:1.6}
 </style>
 </head>
 <body>
@@ -696,15 +707,32 @@ footer{line-height:1.6}
 </div></div>
 <div class="row2">
 <div><span class="lbl">3. Día</span><input type="date" name="d" id="dia" required aria-label="Día"></div>
-<div><span class="lbl">Tu nombre</span><input type="text" name="n" required placeholder="Ej.: Diego" aria-label="Tu nombre"></div>
+<div><span class="lbl">Tu nombre</span><input type="text" name="n" required maxlength="60" placeholder="Ej.: Diego" aria-label="Tu nombre"></div>
 </div>
 <div><span class="lbl">4. Hora</span>
-<div class="chips" id="horas"></div><p class="ocup">Hora tachada = ocupada.</p></div>
+<div class="chips" id="horas"></div><p class="ocup">Hora tachada: ya pasó o está fuera de horario. El barbero confirma tu turno por WhatsApp.</p></div>
 <label class="yape"><input type="checkbox" name="y"><span><b>Asegurar mi turno con S/ 5 por Yape</b><br>Opcional. Se descuenta del total al pagar.</span></label>
 <div class="sum"><span id="resumen">Corte clásico con el que esté libre</span><b id="total">S/ 15</b></div>
+<label class="yape"><input type="checkbox" name="ok" required><span>Acepto que usen estos datos para reservar mi turno, según la <a href="/privacidad.html">política de privacidad</a>.</span></label>
 <button class="btn btn-a" type="submit">Reservar mi turno</button>
-<p class="note">Se abre WhatsApp con tu reserva ya escrita. Demo: el mensaje llega a nuByte, la agencia que creó esta página. Las horas ocupadas son de ejemplo.</p>
+<p class="note">Se abre WhatsApp con tu reserva ya escrita. Demo: el mensaje llega a nuByte, la agencia que creó esta página.</p>
 </form>
+</div>
+</section>
+
+<section id="preguntas">
+<div class="wrap">
+<span class="kicker rv">Preguntas</span><h2 class="h2 rv d1">Antes de <em>sentarte</em></h2>
+<div class="faq rv d2">
+<details><summary>¿Cuánto cuesta un corte?</summary><p>El corte clásico cuesta S/ 15, el fade S/ 20, el corte con diseño S/ 25 y el de niños S/ 12. Todos incluyen lavado y peinado.</p></details>
+<details><summary>¿Tengo que reservar?</summary><p>Es mejor, porque trabajamos con turnos. Elige servicio, barbero, día y hora, y envía el mensaje por WhatsApp. El barbero te confirma.</p></details>
+<details><summary>¿Cuánto demora un corte?</summary><p>El corte clásico toma unos 30 minutos, el fade 40 y el corte con diseño 50. El perfilado de barba, unos 20.</p></details>
+<details><summary>No sé cómo pedir mi corte, ¿qué hago?</summary><p>Mira el catálogo de cortes y toca el que te gusta. Tu reserva sale con ese estilo escrito, para que el barbero sepa qué quieres.</p></details>
+<details><summary>¿Qué pasa si llego tarde?</summary><p>Te esperamos 10 minutos; después pasamos al siguiente. Si no puedes venir, avísanos 1 hora antes.</p></details>
+<details><summary>¿Tengo que pagar un adelanto?</summary><p>No. Si quieres asegurar tu turno puedes adelantar S/ 5 por Yape, y se descuentan del total.</p></details>
+<details><summary>¿A qué hora atienden?</summary><p>De lunes a sábado de 10:00 a. m. a 9:00 p. m. y los domingos de 10:00 a. m. a 2:00 p. m.</p></details>
+<details><summary>¿Filo Barber es una barbería real?</summary><p>No. Es una demostración de nuByte, agencia digital de Huánuco. Los precios, los barberos y las opiniones son de ejemplo, y las reservas llegan a nuByte.</p></details>
+</div>
 </div>
 </section>
 </main>
@@ -713,7 +741,7 @@ footer{line-height:1.6}
 <div class="wrap">
 <div class="cols">
 <div><div class="big">Filo<em>.</em></div>Barbería en Huánuco.<br>Tu corte, como lo pediste.</div>
-<div><h4>Servicios</h4><a href="#cortes">Cortes</a><br><a href="#precios">Precios</a><br><a href="#barberos">Barberos</a></div>
+<div><h4>Servicios</h4><a href="#cortes">Cortes</a><br><a href="#precios">Precios</a><br><a href="#barberos">Barberos</a><br><a href="#preguntas">Preguntas frecuentes</a><br><a href="/privacidad.html">Política de privacidad</a></div>
 <div><h4>Horario</h4>Lun–Sáb: 10 a. m. – 9 p. m.<br>Dom: 10 a. m. – 2 p. m.</div>
 <div><h4>Contacto</h4>Jr. Ejemplo 321, Huánuco<br>WhatsApp 999 999 999</div>
 </div>
@@ -757,7 +785,7 @@ var hd=document.getElementById('hd'),bar=document.querySelector('.demo-bar');
 function navState(){hd.classList.toggle('fix',scrollY>=bar.offsetHeight);document.body.classList.toggle('flt',scrollY>innerHeight*.35)}
 var bg=document.getElementById('burger'),mn=document.getElementById('mnav');
 function menu(v){bg.setAttribute('aria-expanded',v);bg.setAttribute('aria-label',v?'Cerrar menú':'Abrir menú');hd.classList.toggle('menu-on',v);document.body.classList.toggle('lock',v);
-if(v){hd.classList.add('fix');mn.hidden=false;requestAnimationFrame(function(){mn.classList.add('on')});setTimeout(function(){mn.querySelector('a').focus()},60)}
+if(v){hd.classList.add('fix');mn.hidden=false;requestAnimationFrame(function(){if(bg.getAttribute('aria-expanded')==='true')mn.classList.add('on')});setTimeout(function(){mn.querySelector('a').focus()},60)}
 else{mn.classList.remove('on');navState();setTimeout(function(){if(!mn.classList.contains('on'))mn.hidden=true},300)}}
 bg.onclick=function(){menu(bg.getAttribute('aria-expanded')!=='true')};
 mn.addEventListener('click',function(e){if(e.target.closest('a'))menu(false)});
@@ -799,15 +827,14 @@ f.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
 f.classList.remove('pulse');void f.offsetWidth;f.classList.add('pulse')});
 document.getElementById('pickX').onclick=function(){setPick(null)};
 
-/* horas disponibles (las ocupadas son de ejemplo) */
+/* horas de atención: solo se tachan las que ya pasaron o están fuera de horario. El barbero confirma por WhatsApp */
 var horas=['10:00','10:40','11:20','12:00','3:00','3:40','4:20','5:00','5:40','6:20','7:00','7:40','8:20'];
 function pintarHoras(){
-var cont=document.getElementById('horas'),dia=document.getElementById('dia').value||'x',seed=0;
-for(var i=0;i<dia.length;i++)seed+=dia.charCodeAt(i);
+var cont=document.getElementById('horas'),dia=document.getElementById('dia').value||'x';
 cont.innerHTML='';
 // no se ofrecen horas que ya pasaron hoy, ni después de la 1:20 p. m. el domingo
 var p=dia.split('-'),fd=new Date(+p[0],+p[1]-1,+p[2]),ahora=lima(),esHoy=fd.toDateString()===ahora.toDateString(),dom=fd.getDay()===0,yaMin=ahora.getHours()*60+ahora.getMinutes();
-horas.forEach(function(h,i){var hm=h.split(':'),min=(+hm[0]%12+(i<3?0:12))*60+(+hm[1]);var ocup=((seed+i*7)%5===0)||(esHoy&&min<=yaMin)||(dom&&min>13*60+20);var id='h'+i;
+horas.forEach(function(h,i){var hm=h.split(':'),min=(+hm[0]%12+(i<3?0:12))*60+(+hm[1]);var ocup=(esHoy&&min<=yaMin)||(dom&&min>13*60+20);var id='h'+i;
 cont.insertAdjacentHTML('beforeend','<input type="radio" name="h" id="'+id+'" value="'+h+'"'+(ocup?' disabled':'')+'><label for="'+id+'">'+h+(i<3?' a. m.':' p. m.')+'</label>')});
 var first=cont.querySelector('input:not(:disabled)');if(first)first.checked=true;resumen()}
 var dia=document.getElementById('dia'),hoy=lima();dia.min=ymd(hoy);dia.value=dia.min;
@@ -826,19 +853,27 @@ var r=document.querySelector('input[name=b][value="'+a.dataset.b+'"]');if(r){r.c
 
 var dias=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],meses=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function bonita(s){var p=s.split('-'),d=new Date(+p[0],+p[1]-1,+p[2]);return dias[d.getDay()]+' '+d.getDate()+' de '+meses[d.getMonth()]}
+/* abre WhatsApp una sola vez aunque toquen dos veces; si la app bloquea ventanas nuevas, lo abre en la misma */
+var waFin=0;
+function abreWA(msg){if(Date.now()<waFin)return;waFin=Date.now()+2500;
+var u='https://wa.me/51900202072?text='+encodeURIComponent(msg),w=window.open(u,'_blank');
+if(w)w.opener=null;else location.href=u}
+/* un nombre con solo espacios no vale */
+f.n.addEventListener('input',function(){this.setCustomValidity('')});
 f.addEventListener('submit',function(e){
 e.preventDefault();
+if(!f.n.value.trim()){f.n.setCustomValidity('Escribe tu nombre');f.n.reportValidity();return}
 var s=f.s.value.split('|'),h=f.querySelector('input[name=h]:checked');
 if(!h){alert('Elige una hora disponible');return}
 var msg='Hola Filo Barber, quiero reservar un turno.\n'+
-'*Nombre:* '+f.n.value+'\n'+
+'*Nombre:* '+f.n.value.trim()+'\n'+
 '*Servicio:* '+s[0]+' (S/ '+s[1]+')\n'+
 (elegido?'*Estilo:* '+elegido.n+' (ref. '+elegido.id+')\n':'')+
 '*Barbero:* '+f.b.value+'\n'+
 '*Día:* '+bonita(f.d.value)+' a las '+h.nextElementSibling.textContent+
 (f.y.checked?'\n*Adelanto:* quiero asegurar mi turno con S/ 5 por Yape':'')+
-'\n\n(Mensaje enviado desde la demo de nuByte)';
-window.open('https://wa.me/51900202072?text='+encodeURIComponent(msg),'_blank');
+'\n\nAcepté la política de privacidad.\n(Mensaje enviado desde la demo de nuByte)';
+abreWA(msg);
 });
 
 /* ===== TARJETA FILO: sellos de prueba (se guardan en este navegador) ===== */
